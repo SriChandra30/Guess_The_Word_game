@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guess Game</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>5-Letter Guess Game</h1>
+    <div id="who" class="who"></div>
+  </header>
+
+  <!-- AUTH VIEW -->
+  <section id="auth-view" class="card">
+    <div class="tabs">
+      <button id="tab-login" class="tab active">Log in</button>
+      <button id="tab-register" class="tab">Register</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Username <input type="text" id="login-username" required /></label>
+      <label>Password <input type="password" id="login-password" required /></label>
+      <button type="submit">Log in</button>
+      <p class="error" id="login-error"></p>
+    </form>
+
+    <form id="register-form" class="auth-form hidden">
+      <label>Username <input type="text" id="register-username" required /></label>
+      <p class="hint">At least 5 letters, with upper and lower case.</p>
+      <label>Password <input type="password" id="register-password" required /></label>
+      <p class="hint">At least 5 characters: letters, a number, and one of $ % *</p>
+      <button type="submit">Register</button>
+      <p class="error" id="register-error"></p>
+      <p class="success" id="register-success"></p>
+    </form>
+  </section>
+
+  <!-- PLAYER VIEW -->
+  <section id="player-view" class="card hidden">
+    <div id="game-controls">
+      <button id="start-game-btn">Start new game</button>
+      <span id="attempts-left"></span>
+    </div>
+    <div id="board" class="board"></div>
+    <form id="guess-form" class="hidden">
+      <input type="text" id="guess-input" maxlength="5" autocomplete="off" placeholder="5-letter word" />
+      <button type="submit">Guess</button>
+    </form>
+    <p class="error" id="game-error"></p>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="admin-view" class="card hidden">
+    <h2>Admin reports</h2>
+
+    <div class="report-block">
+      <h3>Daily report</h3>
+      <label>Date <input type="date" id="daily-date" /></label>
+      <button id="daily-report-btn">Run</button>
+      <div id="daily-report-result"></div>
+    </div>
+
+    <div class="report-block">
+      <h3>Per-user report</h3>
+      <label>User
+        <select id="user-select"></select>
+      </label>
+      <button id="user-report-btn">Run</button>
+      <table id="user-report-table" class="hidden">
+        <thead><tr><th>Date</th><th>Words tried</th><th>Correct guesses</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <template id="win-modal-template">
+    <div class="modal">
+      <div class="modal-content">
+        <h2>🎉 Congratulations!</h2>
+        <p>You guessed the word correctly.</p>
+        <button class="modal-ok">OK</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="lose-modal-template">
+    <div class="modal">
+      <div class="modal-content">
+        <h2>Better luck next time</h2>
+        <p class="reveal-word"></p>
+        <button class="modal-ok">OK</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
