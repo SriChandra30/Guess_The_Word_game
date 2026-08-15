@@ -1,1 +1,1 @@
-to run the project run this command in the directory of main.py file -"uvicorn main:app --reload"
+to run the project run this command in the directory of main.py file in power shell or cmd -"uvicorn main:app --reload"
